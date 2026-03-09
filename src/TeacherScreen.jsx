@@ -1,3 +1,4 @@
+/* eslint-disable */
 import { View, Text, Pressable, ToastAndroid, ScrollView, Linking } from 'react-native'
 import React, { useState } from 'react'
 import tw from 'twrnc';

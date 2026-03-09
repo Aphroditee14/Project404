@@ -1,3 +1,7 @@
 <resources>
+<<<<<<< HEAD
     <string name="app_name">LearnTrack</string>
+=======
+    <string name="app_name">attendworkapp</string>
+>>>>>>> 3d3e02ab0587486c40aab91f8a71e82044950e13
 </resources>
