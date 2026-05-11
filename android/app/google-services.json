@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "281423618897",
+    "project_id": "learntrack-76082",
+    "storage_bucket": "learntrack-76082.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:281423618897:android:bdbd81f0c1fc8df0776970",
+        "android_client_info": {
+          "package_name": "com.attendworkapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfn47uGAMtxH1TbBneM1-xLC5IEA5BL5E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

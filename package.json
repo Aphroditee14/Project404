@@ -10,27 +10,18 @@
     "test": "jest"
   },
   "dependencies": {
-<<<<<<< HEAD
-=======
-    "@react-native-tethering/hotspot": "^1.0.0",
-    "@react-native-tethering/wifi": "^1.0.0",
->>>>>>> 3d3e02ab0587486c40aab91f8a71e82044950e13
+    "@react-native-firebase/app": "^24.0.0",
+    "@react-native-firebase/firestore": "^24.0.0",
     "expo": "^49.0.20",
     "react": "18.2.0",
     "react-native": "0.72.7",
+    "react-native-biometrics": "^3.0.1",
     "react-native-network-info": "^5.2.1",
-<<<<<<< HEAD
     "react-native-tcp-socket": "^6.4.1",
     "react-native-use-websocket": "^0.2.6",
     "react-native-vector-icons": "^10.0.2",
     "react-native-websocket": "^1.0.2",
     "react-native-wifi-reborn": "^4.13.6",
-=======
-    "react-native-tcp": "^4.0.0",
-    "react-native-use-websocket": "^0.2.6",
-    "react-native-vector-icons": "^10.0.2",
-    "react-native-websocket": "^1.0.2",
->>>>>>> 3d3e02ab0587486c40aab91f8a71e82044950e13
     "stream-browserify": "^3.0.0",
     "twrnc": "^3.6.4"
   },
@@ -38,10 +29,6 @@
     "@babel/core": "^7.20.0",
     "@babel/preset-env": "^7.20.0",
     "@babel/runtime": "^7.20.0",
-<<<<<<< HEAD
-    "@react-native-community/cli": "^20.1.2",
-=======
->>>>>>> 3d3e02ab0587486c40aab91f8a71e82044950e13
     "@react-native/eslint-config": "^0.72.2",
     "@react-native/metro-config": "^0.72.11",
     "@tsconfig/react-native": "^3.0.0",

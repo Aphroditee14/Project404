@@ -1,0 +1,34 @@
+[33m26dbdd4[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m Added MCQ generator using Llama-3 and Wikipedia scraping
+[33md6c8b89[m Added Llama3 based MCQ generator module
+[33m0b7871b[m Resolve merge conflicts in StudentScreen
+[33m29a2ad4[m Resolve merge conflicts
+[33ma797703[m Stoped the crashes in app and few  attendance app fixes
+[33m8569af0[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Added the department filter
+[33m35c6c7c[m Update README.md
+[33me705a41[m Create main.py
+[33mbce4767[m Create ujjwal.jpg
+[33m79c11d2[m Clean up README.md by removing conflict markers
+[33mfc8ac87[m Revise README for LearnTrack attendance system
+[33m14e5b8a[m Merge local project with repo main branch
+[33m3d3e02a[m Changed details of README
+[33me71529f[m Student Portal
+[33m4bac2a8[m Clean repository: remove build files and generated artifacts
+[33m12e3227[m[33m ([m[1;33mtag: [m[1;33mv1.0[m[33m)[m Fix hotspot detection, dynamic SSID handling, active session logic, and teacher portal improvements
+[33me1dcef0[m Merge pull request #2 from Naina4000/patch-1
+[33m592a95f[m Update README.md
+[33m284833f[m Update ClassSession (start/end), improve login & teacher UI, and add Firestore active-session logic
+[33m1366609[m updated readme
+[33md7b67e8[m Merge pull request #1 from Naina4000/main
+[33m78768d4[m Merge branch 'main' of https://github.com/Naina4000/LearnTrack
+[33mec8964d[m final
+[33md574ae4[m Update README.md
+[33md83dacd[m search function done
+[33m87b0629[m login with proper ui
+[33mcea0324[m Portal updated
+[33mbc12697[m teacher data
+[33mb49c0cf[m initial
+[33mcf855e2[m Added stard class features + updated Firebase integration
+[33m39fa83b[m Added optimized .gitignore and cleaned build artifacts
+[33mcc07ece[m Clean repo: removed build and cache artifacts
+[33md9b0e6f[m Updated project setup, gradle configs, and UI enhancements
+[33m3f6ef3c[m Initial Flutter project commit

@@ -7,6 +7,14 @@ import StudentLogin from './src/StudentLogin';
 import TeacherLogin from './src/TeacherLogin';
 import StudentPortal from './src/StudentPortal';
 import TeacherPortal from './src/TeacherPortal';
+import TeacherModules from './src/TeacherModules';
+import StudentModules from './src/StudentModules';
+import TeacherQuiz from './src/TeacherQuiz';
+import StudentQuiz from './src/StudentQuiz';
+import AdminLogin from './src/AdminLogin';
+import AdminPortal from './src/AdminPortal';
+import AdminStudents from './src/AdminStudents';
+import AdminSubjects from './src/AdminSubjects';
 import tw from 'twrnc';
 
 const { width, height } = Dimensions.get("window");
@@ -15,17 +23,9 @@ const symbols = ["=", "÷", "×", "+", "-", "%", "√", "∑", "∫", "π", "e",
 
 export default function App() {
 
-  const [selected, setSelected] = React.useState<
-    | null
-    | 'student'
-    | 'teacher'
-    | 'studentLogin'
-    | 'teacherLogin'
-    | 'studentPortal'
-    | 'teacherPortal'
-  >(null);
-
+  const [selected, setSelected] = React.useState(null);
   const [showSplash, setShowSplash] = React.useState(true);
+  const [studentName, setStudentName] = React.useState(''); // 👈 new
 
   const animatedValues = React.useRef(
     Array.from({ length: 18 }, () => new Animated.Value(0))
@@ -35,14 +35,11 @@ export default function App() {
     const timer = setTimeout(() => {
       setShowSplash(false);
     }, 2500);
-
     return () => clearTimeout(timer);
   }, []);
 
   React.useEffect(() => {
-
     animatedValues.forEach((value, i) => {
-
       Animated.loop(
         Animated.sequence([
           Animated.timing(value, {
@@ -57,9 +54,7 @@ export default function App() {
           }),
         ])
       ).start();
-
     });
-
   }, []);
 
   if (showSplash) {
@@ -67,7 +62,6 @@ export default function App() {
   }
 
   // LOGIN SCREENS
-
   if (selected === 'teacherLogin') {
     return (
       <TeacherLogin
@@ -80,20 +74,31 @@ export default function App() {
   if (selected === 'studentLogin') {
     return (
       <StudentLogin
-        goPortal={() => setSelected('studentPortal')}
+        goPortal={(name) => {        // 👈 receive name
+          setStudentName(name);      // 👈 save it
+          setSelected('studentPortal');
+        }}
+        back={() => setSelected(null)}
+      />
+    );
+  }
+
+  if (selected === 'adminLogin') {
+    return (
+      <AdminLogin
+        goPortal={() => setSelected('adminPortal')}
         back={() => setSelected(null)}
       />
     );
   }
 
   // PORTALS
-
   if (selected === 'teacherPortal') {
     return (
       <TeacherPortal
         goAttendance={() => setSelected('teacher')}
-        goModules={() => {}}
-        goQuiz={() => {}}
+        goModules={() => setSelected('teacherModules')}
+        goQuiz={() => setSelected('teacherQuiz')}
         back={() => setSelected(null)}
       />
     );
@@ -102,16 +107,53 @@ export default function App() {
   if (selected === 'studentPortal') {
     return (
       <StudentPortal
+        studentName={studentName}   // 👈 pass it down
         goAttendance={() => setSelected('student')}
-        goModules={() => {}}
-        goQuiz={() => {}}
+        goModules={() => setSelected('studentModules')}
+        goQuiz={() => setSelected('studentQuiz')}
         back={() => setSelected(null)}
       />
     );
   }
 
-  // ATTENDANCE SCREENS
+  if (selected === 'adminPortal') {
+    return (
+      <AdminPortal
+        goStudents={() => setSelected('adminStudents')}
+        goSubjects={() => setSelected('adminSubjects')}
+        back={() => setSelected(null)}
+      />
+    );
+  }
 
+  // ADMIN SCREENS
+  if (selected === 'adminStudents') {
+    return <AdminStudents back={() => setSelected('adminPortal')} />;
+  }
+
+  if (selected === 'adminSubjects') {
+    return <AdminSubjects back={() => setSelected('adminPortal')} />;
+  }
+
+  // MODULE SCREENS
+  if (selected === 'teacherModules') {
+    return <TeacherModules back={() => setSelected('teacherPortal')} />;
+  }
+
+  if (selected === 'studentModules') {
+    return <StudentModules back={() => setSelected('studentPortal')} />;
+  }
+
+  // QUIZ SCREENS
+  if (selected === 'teacherQuiz') {
+    return <TeacherQuiz back={() => setSelected('teacherPortal')} />;
+  }
+
+  if (selected === 'studentQuiz') {
+    return <StudentQuiz studentName={studentName} back={() => setSelected('studentPortal')} />;
+  }
+
+  // ATTENDANCE SCREENS
   if (selected === 'teacher') {
     return <TeacherScreen back={() => setSelected('teacherPortal')} />;
   }
@@ -121,15 +163,11 @@ export default function App() {
   }
 
   // ROLE SELECTION SCREEN
-
   return (
     <View style={styles.container}>
-
       {animatedValues.map((value, i) => {
-
         const randomX = Math.random() * width;
         const randomY = Math.random() * height;
-
         return (
           <Animated.Text
             key={i}
@@ -150,7 +188,6 @@ export default function App() {
             {symbols[i % symbols.length]}
           </Animated.Text>
         );
-
       })}
 
       <View style={styles.header}>
@@ -160,7 +197,6 @@ export default function App() {
       </View>
 
       <View style={styles.buttonsContainer}>
-
         <Pressable
           style={styles.button}
           android_ripple={{ color: '#fff' }}
@@ -177,31 +213,33 @@ export default function App() {
           <Text style={styles.buttonText}>I am a Teacher</Text>
         </Pressable>
 
+        <Pressable
+          style={[styles.button, { backgroundColor: '#DC2626' }]}
+          android_ripple={{ color: '#fff' }}
+          onPress={() => setSelected('adminLogin')}
+        >
+          <Text style={styles.buttonText}>I am an Admin</Text>
+        </Pressable>
       </View>
-
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-
   container: {
     flex: 1,
     backgroundColor: "#ffffff",
     alignItems: "center",
     justifyContent: "center",
   },
-
   header: {
     position: "absolute",
     top: 70,
   },
-
   buttonsContainer: {
     width: "100%",
     alignItems: "center",
   },
-
   button: {
     width: "60%",
     padding: 15,
@@ -211,18 +249,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     elevation: 4,
   },
-
   buttonText: {
     color: "#fff",
     fontSize: 16,
     fontWeight: "600",
   },
-
   symbol: {
     position: "absolute",
     fontSize: 32,
     color: "#D1D5DB",
     fontWeight: "bold",
   },
-
 });
