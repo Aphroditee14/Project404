@@ -39,7 +39,10 @@ export default function StudentLogin({ back, goPortal }) {
       const studentDoc = await getDocs(q);
 
       if (studentDoc.empty) {
-        Alert.alert('Access Denied', 'This Student ID is not registered in the system. Please contact an Administrator.');
+        Alert.alert(
+          'Access Denied',
+          'This Student ID is not registered in the system. Please contact an Administrator.'
+        );
         setLoading(false);
         return;
       }
@@ -47,26 +50,62 @@ export default function StudentLogin({ back, goPortal }) {
       const studentData = studentDoc.docs[0].data();
       const actualName = studentData.name || studentId;
 
-      // 2. Check for Biometrics
-      const { available } = await rnBiometrics.isSensorAvailable();
-
-      if (!available) {
-        goPortal(actualName); // 👈 pass real name
+      // 2. Validate password against Firestore record
+      // NOTE: In production, passwords should be hashed (e.g. bcrypt). Never store plain text.
+      if (studentData.password && studentData.password !== password) {
+        Alert.alert('Access Denied', 'Incorrect password. Please try again.');
+        setLoading(false);
         return;
       }
 
-      const { success } = await rnBiometrics.simplePrompt({
-        promptMessage: 'Scan your face or fingerprint to log in',
-        cancelButtonText: 'Cancel',
-      });
+      // 3. Safely check biometric availability — wrapped in its own try/catch
+      //    to prevent a native crash from closing the app
+      let biometricAvailable = false;
+      try {
+        const { available } = await rnBiometrics.isSensorAvailable();
+        biometricAvailable = available;
+      } catch (bioCheckError) {
+        // Biometrics module failed to initialise — treat as unavailable
+        console.log('Biometric sensor check failed:', bioCheckError);
+        biometricAvailable = false;
+      }
 
-      if (success) {
-        goPortal(actualName); // 👈 pass real name
+      // 4. If biometrics not available, go straight to portal
+      if (!biometricAvailable) {
+        goPortal(actualName);
+        return;
+      }
+
+      // 5. Prompt biometric — wrapped in its own try/catch
+      //    On Android, cancellation often throws instead of returning success: false
+      let biometricSuccess = false;
+      try {
+        const { success } = await rnBiometrics.simplePrompt({
+          promptMessage: 'Scan your face or fingerprint to log in',
+          cancelButtonText: 'Cancel',
+        });
+        biometricSuccess = success;
+      } catch (bioPromptError) {
+        console.log('Biometric prompt error:', bioPromptError);
+        // Treat thrown error as a failed / cancelled attempt
+        biometricSuccess = false;
+      }
+
+      if (biometricSuccess) {
+        goPortal(actualName);
       } else {
-        Alert.alert('Authentication Failed', 'Biometric not recognised. Please try again.');
+        Alert.alert(
+          'Authentication Failed',
+          'Biometric not recognised or was cancelled. Please try again.'
+        );
       }
     } catch (error) {
-      Alert.alert('Error', 'Biometric authentication was cancelled or failed.');
+      // Log the real error so you can debug it in the console
+      console.log('Login error:', JSON.stringify(error));
+      Alert.alert(
+        'Error',
+        'Something went wrong during login. Please try again.'
+      );
     } finally {
       setLoading(false);
     }
@@ -77,20 +116,23 @@ export default function StudentLogin({ back, goPortal }) {
       style={styles.wrapper}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        keyboardShouldPersistTaps="handled"
+      >
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.iconCircle}>
             <Text style={styles.iconText}>🎓</Text>
           </View>
           <Text style={styles.title}>Student Login</Text>
-          <Text style={styles.subtitle}>Verify your identity to access your portal.</Text>
+          <Text style={styles.subtitle}>
+            Verify your identity to access your portal.
+          </Text>
         </View>
 
         {/* Card */}
         <View style={styles.card}>
-
           <Text style={styles.label}>Student ID</Text>
           <TextInput
             placeholder="Enter your Student ID"
@@ -98,6 +140,8 @@ export default function StudentLogin({ back, goPortal }) {
             value={studentId}
             onChangeText={setStudentId}
             placeholderTextColor="#aaa"
+            autoCapitalize="none"
+            autoCorrect={false}
           />
 
           <Text style={styles.label}>Password</Text>
@@ -109,8 +153,13 @@ export default function StudentLogin({ back, goPortal }) {
               value={password}
               onChangeText={setPassword}
               placeholderTextColor="#aaa"
+              autoCapitalize="none"
+              autoCorrect={false}
             />
-            <Pressable style={styles.eyeBtn} onPress={() => setShowPass(!showPass)}>
+            <Pressable
+              style={styles.eyeBtn}
+              onPress={() => setShowPass(!showPass)}
+            >
               <Text style={styles.eyeText}>{showPass ? '🙈' : '👁️'}</Text>
             </Pressable>
           </View>
@@ -119,7 +168,8 @@ export default function StudentLogin({ back, goPortal }) {
           <View style={styles.biometricInfo}>
             <Text style={styles.biometricIcon}>🔐</Text>
             <Text style={styles.biometricText}>
-              After entering your credentials, you will be asked to verify using Face ID or Fingerprint.
+              After entering your credentials, you will be asked to verify
+              using Face ID or Fingerprint.
             </Text>
           </View>
 
@@ -132,13 +182,11 @@ export default function StudentLogin({ back, goPortal }) {
               {loading ? 'Verifying...' : 'Login with Biometrics →'}
             </Text>
           </Pressable>
-
         </View>
 
         <Pressable onPress={back}>
           <Text style={styles.back}>← Back to Home</Text>
         </Pressable>
-
       </ScrollView>
     </KeyboardAvoidingView>
   );
